@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Каталог</h2>
+
+<form method="get">
+    <select name="category" onchange="this.form.submit()" class="form-select w-25">
+        <option value="">Все категории</option>
+        {% for cat in categories %}
+            <option value="{{ cat.id }}">{{ cat.name }}</option>
+        {% endfor %}
+    </select>
+</form>
+
+<div class="row mt-4">
+{% for product in products %}
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <img src="{{ product.image.url }}" class="card-img-top">
+            <div class="card-body">
+                <h5>{{ product.name }}</h5>
+                <p>{{ product.description }}</p>
+                <p>
+                    <b>{{ product.final_price }} ₽</b>
+                </p>
+            </div>
+        </div>
+    </div>
+{% endfor %}
+</div>
+
+{% endblock %}
